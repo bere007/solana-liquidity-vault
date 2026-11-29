@@ -3,6 +3,8 @@ members = ["programs/*"]
 resolver = "2"
 
 [profile.release]
+# Оптимизация по размеру: программа дешевле в деплое (рента за байты в devnet)
+opt-level = "z"
 overflow-checks = true
 lto = "fat"
 codegen-units = 1

@@ -10,6 +10,7 @@ import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { LiquidityVault } from "../target/types/liquidity_vault";
 import {
   alignTick,
+  clmmProgram,
   CLMM_PROGRAM_ID,
   MEMO_PROGRAM_ID,
   metadataPda,
@@ -25,7 +26,7 @@ import { computeBudget, swapRemainingAccounts } from "./raydium";
 
 export type VaultCtx = {
   program: Program<LiquidityVault>;
-  clmm: Program<any>;
+  clmm: ReturnType<typeof clmmProgram>;
   connection: Connection;
   authority: Keypair;
   vault: PublicKey;

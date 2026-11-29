@@ -1,7 +1,18 @@
 # Liquidity Vault
 
-Сквозной проект курса: DeFi-vault на Solana (Anchor), который принимает токены
-пользователей и размещает их в пуле ликвидности.
+DeFi-хранилище на Solana (Anchor) — учебная версия механики Kamino / Meteora / Yearn.
+
+**Что делает продукт.** Пользователь вносит токены в общий «котёл» и получает share-токены —
+квитанцию о своей доле. Собранными средствами управляет администратор: обменивает токены через
+биржу Raydium и размещает их в CLMM-пуле с концентрированной ликвидностью, где они зарабатывают
+комиссии. Комиссии увеличивают котёл, и каждая доля дорожает. Чтобы выйти, пользователь возвращает
+share-токены и забирает свою долю. Деньгами распоряжается программа через PDA — ни администратор,
+ни кто-либо ещё не может забрать токены из vault в обход правил.
+
+Работает только в **devnet** (и localnet для тестов), без реальных денег.
+
+- Веб-интерфейс: [`web/`](web/) — подключение Phantom/Solflare, депозит и вывод, страница администратора.
+- Адреса и транзакции в devnet — раздел [Devnet](#devnet).
 
 ## Прогресс по неделям
 
@@ -13,6 +24,82 @@
 | 11 | AMM и концентрированная ликвидность: свои токены и CLMM-пул Raydium | ✅ |
 | 12 | Swap токенов vault через CLMM-пул Raydium с min_amount_out | ✅ |
 | 13 | Позиция vault в CLMM: открыть в диапазоне, собрать комиссии, закрыть, переставить | ✅ |
+| 14 | Capstone: веб-интерфейс, страница администратора, программа и сценарий в devnet | ✅ |
+
+## Схема аккаунтов
+
+```mermaid
+flowchart LR
+    P["Программа Liquidity Vault"]
+    V["VaultConfig — PDA<br/>['vault', underlying_mint]<br/>админ, токены, пул, настройки"]
+    S["Share-mint — PDA<br/>['shares', vault]<br/>mint authority = vault"]
+    T["Хранилище TKA<br/>ATA(TKA, vault)"]
+    T2["Хранилище TKB<br/>ATA(TKB, vault)"]
+    U["UserPosition — PDA<br/>['position', vault, user]<br/>карточка пользователя"]
+    C["VaultClmmPosition — PDA<br/>['clmm_position', vault]<br/>диапазон, L, комиссии"]
+    A["position_authority — PDA<br/>['position_authority', vault]<br/>владелец NFT позиции"]
+    R["Raydium CLMM<br/>пул, NFT позиции"]
+    P -- владеет --> V & U & C
+    V -- "подписывает mint_to" --> S
+    V -- владелец --> T & T2
+    A -- "владеет NFT, подписывает CPI" --> R
+    T & T2 -- "swap / ликвидность (CPI)" --> R
+```
+
+## Devnet
+
+Программа задеплоена в devnet, весь сценарий недель 8–13 выполнен реальными транзакциями
+(`scripts/devnet-scenario.ts`; история собрана из сети скриптом `scripts/devnet-report.ts`
+в `deployments/devnet.json`).
+
+### Адреса
+
+| Что | Адрес |
+|---|---|
+| Программа Liquidity Vault | [`9a94zBboh2ukX4SF7NkzFwCwQnFSVsiPK75n4396G48u`](https://explorer.solana.com/address/9a94zBboh2ukX4SF7NkzFwCwQnFSVsiPK75n4396G48u?cluster=devnet) |
+| VaultConfig (PDA vault) | [`3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise`](https://explorer.solana.com/address/3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise?cluster=devnet) |
+| Share-токен (PDA mint) | [`614UZnvWYtDxJfaUBtYEbyzSArtUZ4GW3ezsUMMc6B48`](https://explorer.solana.com/address/614UZnvWYtDxJfaUBtYEbyzSArtUZ4GW3ezsUMMc6B48?cluster=devnet) |
+| Токен TKA (underlying vault) | [`JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q`](https://explorer.solana.com/address/JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q?cluster=devnet) |
+| Токен TKB (второй токен пула) | [`3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj`](https://explorer.solana.com/address/3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj?cluster=devnet) |
+| CLMM-пул Raydium TKA/TKB | [`4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y`](https://explorer.solana.com/address/4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y?cluster=devnet) (комиссия 0,25%, tick spacing 60) |
+| Позиция LP недели 11 (NFT) | [`J8JPiBzKUKVbLitVQQKf6xHkrsnoUdRrDDh5fRwCbvgY`](https://explorer.solana.com/address/J8JPiBzKUKVbLitVQQKf6xHkrsnoUdRrDDh5fRwCbvgY?cluster=devnet) — тики −600…600 |
+
+### Транзакции по неделям
+
+| Неделя | Действие | Результат | Транзакция |
+|---|---|---|---|
+| 8 | `initialize_vault` | создан конфиг, share-mint и хранилище | [5U16Cx…](https://explorer.solana.com/tx/5U16CxhnFyNCQs49BvgqyGjBCXkQZTUiDVhiCYahAgqekmQYi4oZqi7UVnRZSGu4EE6Acta14LNJPTV4KJUaacSK?cluster=devnet) |
+| 8 | `update_config` | vault привязан к пулу Raydium | [pgZMZf…](https://explorer.solana.com/tx/pgZMZfv5Y6PkpxgPa9KL3rfY141sRX5w9f59kGc9ToiNTb5rDcitGgcabL6mrLYD1hesYBUc8weU42FpT65xr6F?cluster=devnet) |
+| 8 | `open_position` | карточка пользователя (PDA) | [2nQ3AF…](https://explorer.solana.com/tx/2nQ3AFTrwPgqP3CjAih2LopnQBKXdNxiaFDAihXkAmjaBh52VbHFjybz8UbiZGPH8peHevpuy27DGyBrk8Hf6HZV?cluster=devnet) |
+| 9 | `deposit` 1000 TKA | первый депозит → 1000 долей (1:1) | [4Jt1pe…](https://explorer.solana.com/tx/4Jt1peTeCwVPcFwh84n74jVPMUeazzMPGLf7wikBYRvRK4HhVMZBzx1JTQ8oYVc3knCPFVSnbYLAdxAmKdFuHfdG?cluster=devnet) |
+| 10 | `withdraw` 100 долей | сожжено 100 долей, получено 100 TKA | [5cxtJn…](https://explorer.solana.com/tx/5cxtJnVf8w8AGVm2MvepgiFAcH1vWsaCCeR9uZwaHbYFvpwpcxZ4fRdC4WkKYpm75kC6tPSBHKqezVKnjQnohUn3?cluster=devnet) |
+| 12 | `swap_via_clmm` 300 TKA → TKB | получено 298,985584 TKB; цена 1,000000 → 0,998234 (тик 0 → −18) | [3cA8nW…](https://explorer.solana.com/tx/3cA8nW2SKxs9othGYqMcNoqk4DFtTwD2PcpUsS9esDRK7N8WGQXJHZmSkRb5cod4X4QAiWXsiMVyVNvdhHKg3psX?cluster=devnet) |
+| 12 | `swap_via_clmm` с завышенным минимумом | **отклонён**: ожидалось 99,54 TKB, минимум 104,52 → `TooLittleOutputReceived` | [5ZBw22…](https://explorer.solana.com/tx/5ZBw22Sjc1U2tQdUX6SqYAe3BqcfUpFGn4idW3G5eRa6Y2JH4L8WvYvJnhBVW1KZCh2KusgyPCFBvjx6j3dbpoJy?cluster=devnet) |
+| 13 | `open_clmm_position` ±6% | тики −660…600 (цена 0,9361–1,0618), внесено 269,09 TKA + 279,16 TKB | [Xzyf…](https://explorer.solana.com/tx/XzyfFCyZ9afLvcpBsMWeN15PBGhMND4ccKvGaUApcZWEtzxyDSURQyMDXpXQrGroPAXLMzBB2sQ9rnk2uosW5ei?cluster=devnet) |
+| 13 | `collect_fees` | после 6 обменов по 5000 с другого кошелька: **0,802041 TKA + 0,802041 TKB** комиссий | [4P3wvc…](https://explorer.solana.com/tx/4P3wvcBz7a9Gx3RJTtx6panNxyxZaYw3CcK6D3JtvbsyfqukFTWPb8vYaJEW6arSWo1sZWChKB8FbaVH7FZMMweu?cluster=devnet) |
+| 13 | `close_clmm_position` | вернулось 263,20 TKA + 285,04 TKB | [3oeE9F…](https://explorer.solana.com/tx/3oeE9FEYjn97DSwUER2G91vuuNUfztipKovQkX5fXzB9uotMzuNVE9q9qPA9GT7JGqEGJyhLFUK5Uu6TDfn5gKsp?cluster=devnet) |
+| 13 | ребаланс: позиция | тики −660…600, внесено 275,11 TKA + 297,94 TKB | [34vdwJ…](https://explorer.solana.com/tx/34vdwJc4NLufKnR4pyYV1NvJJLFB3GyarUsPQRkyXVXMmr4RhNCrJci7NvPz7xhqrKJSV6hkkmGj6N8vckq9rh9m?cluster=devnet) |
+| 13 | ребаланс 1/3: `close_clmm_position(only_if_out_of_range)` | цена ушла на тик −926 (0,9116) — ниже диапазона; позиция целиком в TKA: 583,76 TKA + 0 TKB | [66eHCU…](https://explorer.solana.com/tx/66eHCUoFvEGrJdwcKwyhkxAdH6R6PHCSk1wsvkmEAwB5Uz3799GYjKCdJErAw7cAJhcpUkrCC8NZt9FPaDnvJzeJ?cluster=devnet) |
+| 13 | ребаланс 2/3: `swap_via_clmm` | выравнивание 50/50: 447,54 TKA → 406,14 TKB | [8c3u9p…](https://explorer.solana.com/tx/8c3u9pAsywFf71PGMBDE9wfgphawgV6nWQFmVrzA9LvQseq6CwYiDaHS3h7fmPibGst6AtpK2dbJmKcQiE8QVrM?cluster=devnet) |
+| 13 | ребаланс 3/3: `open_clmm_position` | новый диапазон вокруг новой цены: тики −1620…−360 (0,8504–0,9646), 410,42 TKA + 401,51 TKB | [4ePW7h…](https://explorer.solana.com/tx/4ePW7hbSwdAWWhubMEbgfzZgJAotEf5jKiExnMGpHWWgDHLdtd91hXh7bKEA5kPpWJBeNNRwUKyj4NGigoYNx65g?cluster=devnet) |
+| 13 | `close_clmm_position` | всё вернулось на vault: 410,42 TKA + 401,51 TKB | [2jqg6v…](https://explorer.solana.com/tx/2jqg6vtMxgwHhHX7rWNJ6bMnD3babmCddNfzxzeCbHurjwGMfFmUB4FcAHhZ4QaFSyA9s62vNn9joVzTJxPhEmwT?cluster=devnet) |
+| 13 | `swap_via_clmm` TKB → TKA | второй токен обменян обратно, пользователи снова могут выводить | [38Jpcj…](https://explorer.solana.com/tx/38Jpcjra4FkxJnhYM9wPcEZgtJi2KkaUvUNXyYmtyZReSxx94omUw2MXJyMubiQYE7BEbpjf4w6Jz1HPwsLKyDA8?cluster=devnet) |
+
+**CPI в транзакции вывода (неделя 10).** В Explorer у транзакции `withdraw` в разделе
+*Inner Instructions* видны два вызова Token Program из нашей программы:
+1. `burn` — 100 share-токенов сжигаются со счёта пользователя (подписант — пользователь, его подпись передаётся в CPI);
+2. `transferChecked` — 100 TKA из хранилища vault пользователю. Подписант — PDA vault: у него нет ключа,
+   программа подписывает через `invoke_signed` с seeds `["vault", underlying_mint, bump]`.
+
+**Цена пула после обмена (неделя 12).** Обмен 300 TKA при ликвидности позиции LP ±6% сдвинул цену
+на 18 тиков (≈0,18%): с 1,000000 до 0,998234 TKB за TKA. Получено 298,99 TKB вместо 300 —
+0,75 TKB комиссия пула (0,25%) и 0,26 TKB сдвиг цены. Минимум задавался как расчёт симуляцией −1%.
+
+**Диапазон позиции (недели 11, 13).** ±6% вокруг текущей цены: для пары тестовых токенов это обычный размах
+колебаний — достаточно узко, чтобы зарабатывать комиссии, и достаточно широко, чтобы не переставлять позицию
+после каждой сделки. Когда цена всё же вышла за −6%, позиция целиком перешла в TKA и перестала зарабатывать —
+это показано ребалансом выше. В учебном сценарии цену двигали намеренно крупными продажами,
+поэтому после ребаланса заметен impermanent loss — плата за концентрированную ликвидность.
 
 ## Аккаунты
 
@@ -99,7 +186,15 @@ client/raydium.ts         # действия с пулом: create_pool, поз�
 client/vault.ts           # позиция vault: open / collect / close / rebalance
 client/idl/raydium_clmm.json  # полный IDL Raydium CLMM для TS-клиента
 idls/raydium_clmm.json    # IDL Raydium для declare_program! (только нужные аккаунты)
-scripts/                  # скрипты для devnet
+scripts/
+├── devnet-create-pool.ts   # тестовые токены + CLMM-пул Raydium (неделя 11)
+├── devnet-scenario.ts      # весь сценарий недель 8–13 в devnet (--from для продолжения)
+├── devnet-report.ts        # история vault из сети -> deployments/devnet.json
+├── devnet-fund.ts          # выдать кошельку тестовые SOL и TKA/TKB
+├── devnet-set-authority.ts # передать права администратора vault (например, Phantom)
+└── devnet-trade.ts         # обмены в пуле, чтобы позиция заработала комиссии
+deployments/devnet.json   # адреса и подписи транзакций в devnet
+web/                      # веб-интерфейс (Next.js + Wallet Adapter)
 docs/amm-clmm.md          # конспект: AMM, концентрированная ликвидность, устройство Raydium CLMM
 tests/
 ├── liquidity-vault.ts    # тесты vault
@@ -156,8 +251,9 @@ yarn ts-node scripts/devnet-create-pool.ts
   движения цены — хелпер `swapRemainingAccounts` в [`client/raydium.ts`](client/raydium.ts).
 - Событие `Swapped` фиксирует фактически списанную и полученную сумму.
 
-> Пока стоимость vault (`total_assets`) считается только по underlying на балансе vault:
-> учёт парного токена и позиций в пуле добавится вместе с размещением ликвидности.
+> Упрощение учебной версии: стоимость vault (`total_assets`) — это underlying на балансе vault.
+> Поэтому, пока средства в позиции CLMM, депозит и вывод запрещены (`PositionActive`),
+> а перед выводами администратор закрывает позицию и меняет второй токен обратно в underlying.
 
 ## Позиция vault в CLMM-пуле
 
@@ -205,6 +301,45 @@ Vault размещает свои токены в CLMM-пуле Raydium в вы�
 `PersonalPositionState`): сгенерированные десериализаторы больших аккаунтов Raydium
 (`TickArrayState`, `ObservationState`) не помещаются в стек SBF. Поля `PoolState` и
 `PersonalPositionState` программа читает по смещениям с проверкой владельца, дискриминатора и NFT.
+
+## Веб-интерфейс
+
+Next.js (App Router) + TypeScript + Tailwind, кошелёк через Solana Wallet Adapter
+(Phantom, Solflare и другие кошельки Wallet Standard).
+
+| Страница | Что можно сделать |
+|---|---|
+| `/` — пользователь | подключить кошелёк; баланс TKA, свои доли и их стоимость; сколько всего в vault и цена доли; создать карточку; **Внести** / **Вывести** с предпросмотром по формуле программы |
+| `/admin` — администратор | цена и тик пула, балансы vault; **обмен** с расчётом ожидаемой суммы (симуляция транзакции) и минимумом −slippage; **открыть позицию** в диапазоне ±N%; **собрать комиссии**; **закрыть позицию**; **ребаланс**, если цена вышла из диапазона |
+
+После каждой транзакции — статус и ссылка на Explorer.
+
+```bash
+cd web
+npm install
+npm run sync   # IDL, типы и адреса devnet из корня проекта -> src/generated
+npm run dev    # http://localhost:3000
+```
+
+Подготовка кошелька (Phantom → Settings → Developer Settings → Testnet mode → Solana Devnet):
+
+```bash
+# тестовые SOL и токены TKA/TKB на ваш адрес
+ANCHOR_PROVIDER_URL=https://api.devnet.solana.com ANCHOR_WALLET=~/.config/solana/devnet.json \
+yarn ts-node --transpile-only scripts/devnet-fund.ts <АДРЕС_PHANTOM> 1 5000
+# сделать Phantom администратором vault (для страницы /admin)
+ANCHOR_PROVIDER_URL=https://api.devnet.solana.com ANCHOR_WALLET=~/.config/solana/devnet.json \
+yarn ts-node --transpile-only scripts/devnet-set-authority.ts <АДРЕС_PHANTOM>
+```
+
+Переменные окружения (необязательные): `NEXT_PUBLIC_RPC_URL` — свой RPC devnet,
+`NEXT_PUBLIC_SITE_URL` — адрес сайта для sitemap и Open Graph.
+
+## Команда
+
+| Участник | Что сделал |
+|---|---|
+| bere007 | программа vault (недели 8–13), интеграция с Raydium CLMM, тесты, devnet-скрипты, веб-интерфейс, README |
 
 ## Запуск
 

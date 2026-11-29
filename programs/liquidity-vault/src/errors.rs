@@ -28,4 +28,6 @@ pub enum VaultError {
     PositionInRange,
     #[msg("Аккаунт позиции Raydium не соответствует позиции vault")]
     WrongPosition,
+    #[msg("Средства vault размещены в позиции CLMM: сначала администратор закрывает позицию")]
+    PositionActive,
 }

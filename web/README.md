@@ -1,0 +1,17 @@
+# Liquidity Vault — веб-интерфейс
+
+Next.js (App Router) + TypeScript + Tailwind, кошелёк через Solana Wallet Adapter. Работает с devnet.
+
+```bash
+npm install
+npm run sync    # IDL, типы и адреса devnet из корня проекта -> src/generated
+npm run dev     # http://localhost:3000
+npm run smoke -- <АДРЕС>   # проверка клиента против devnet: состояние, расчёт swap, симуляции депозита и вывода
+npm run build
+```
+
+- `/` — пользователь: баланс, доли, депозит и вывод.
+- `/admin` — администратор vault: обмен через Raydium, позиция в CLMM-пуле, сбор комиссий, ребаланс.
+
+Переменные окружения: `NEXT_PUBLIC_RPC_URL` (свой RPC devnet), `NEXT_PUBLIC_SITE_URL` (адрес сайта для sitemap/OG).
+Подробности — в README в корне репозитория.

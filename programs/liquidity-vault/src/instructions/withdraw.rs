@@ -33,6 +33,16 @@ pub struct Withdraw<'info> {
     )]
     pub user_position: Account<'info, UserPosition>,
 
+    /// CHECK: запись об активной позиции vault в CLMM (может не существовать).
+    /// Пока позиция открыта, часть средств vault лежит в пуле и `total_assets` неполон,
+    /// поэтому депозит и вывод запрещены: администратор сначала закрывает позицию.
+    #[account(
+        seeds = [CLMM_POSITION_SEED, vault.key().as_ref()],
+        bump,
+        constraint = clmm_position.data_is_empty() @ VaultError::PositionActive,
+    )]
+    pub clmm_position: UncheckedAccount<'info>,
+
     pub underlying_mint: InterfaceAccount<'info, Mint>,
 
     #[account(mut)]

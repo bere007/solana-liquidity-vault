@@ -21,5 +21,659 @@
   "txs": {
     "createPool": "yzYxhcAb1ZUjeYWSsaWH2MBe4KVfbw2WCiebK4bcuQR15cwbsLxA2tRHhFVui3AzDYDmzBGtMmAWEMkAKPKntE9",
     "openPosition": "MpEK5enC3fK2rCPEJjxE7zX7PFeGnTznMkaJ4uuF9CLBBN2RUNpN4SZUHttWq6DFHbH4Ty2nHwhkvvTobAVAK25"
+  },
+  "vault": {
+    "program": "9a94zBboh2ukX4SF7NkzFwCwQnFSVsiPK75n4396G48u",
+    "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+    "shareMint": "614UZnvWYtDxJfaUBtYEbyzSArtUZ4GW3ezsUMMc6B48",
+    "vaultTokenAccount": "Ew59zJfN3HNxv1Q1Vu52SJG1U6AZbLABLdQrYpRcTkrG",
+    "pairTokenAccount": "FCf7ova9Q9MW8eR6KZPU4sbFa8YjrhxiHhJqem4jd6WY",
+    "userCard": "HpWM7Ub2S9mMKJLkmLMiij2p1uQBHg9QtEEi7cHGpGz6",
+    "authority": "6aFFDxWTSmxTaRbYFFUt7MbkMSvnEDqRdh9wtX6w3X2n",
+    "history": [
+      {
+        "sig": "5U16CxhnFyNCQs49BvgqyGjBCXkQZTUiDVhiCYahAgqekmQYi4oZqi7UVnRZSGu4EE6Acta14LNJPTV4KJUaacSK",
+        "slot": 527620846,
+        "time": 1795963430,
+        "instruction": "InitializeVault",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "VaultInitialized",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "authority": "6aFFDxWTSmxTaRbYFFUt7MbkMSvnEDqRdh9wtX6w3X2n",
+              "underlying_mint": "JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q",
+              "share_mint": "614UZnvWYtDxJfaUBtYEbyzSArtUZ4GW3ezsUMMc6B48"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "pgZMZfv5Y6PkpxgPa9KL3rfY141sRX5w9f59kGc9ToiNTb5rDcitGgcabL6mrLYD1hesYBUc8weU42FpT65xr6F",
+        "slot": 527620854,
+        "time": 1795963432,
+        "instruction": "UpdateConfig",
+        "ok": true,
+        "error": null,
+        "events": []
+      },
+      {
+        "sig": "2nQ3AFTrwPgqP3CjAih2LopnQBKXdNxiaFDAihXkAmjaBh52VbHFjybz8UbiZGPH8peHevpuy27DGyBrk8Hf6HZV",
+        "slot": 527620864,
+        "time": 1795963435,
+        "instruction": "OpenPosition",
+        "ok": true,
+        "error": null,
+        "events": []
+      },
+      {
+        "sig": "4Jt1peTeCwVPcFwh84n74jVPMUeazzMPGLf7wikBYRvRK4HhVMZBzx1JTQ8oYVc3knCPFVSnbYLAdxAmKdFuHfdG",
+        "slot": 527620868,
+        "time": 1795963436,
+        "instruction": "Deposit",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "Deposited",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "user": "6aFFDxWTSmxTaRbYFFUt7MbkMSvnEDqRdh9wtX6w3X2n",
+              "amount": "1000000000",
+              "shares": "1000000000"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "5cxtJnVf8w8AGVm2MvepgiFAcH1vWsaCCeR9uZwaHbYFvpwpcxZ4fRdC4WkKYpm75kC6tPSBHKqezVKnjQnohUn3",
+        "slot": 527620872,
+        "time": 1795963436,
+        "instruction": "Withdraw",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "Withdrawn",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "user": "6aFFDxWTSmxTaRbYFFUt7MbkMSvnEDqRdh9wtX6w3X2n",
+              "amount": "100000000",
+              "shares": "100000000"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "3cA8nW2SKxs9othGYqMcNoqk4DFtTwD2PcpUsS9esDRK7N8WGQXJHZmSkRb5cod4X4QAiWXsiMVyVNvdhHKg3psX",
+        "slot": 527620884,
+        "time": 1795963439,
+        "instruction": "SwapViaClmm",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "Swapped",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "input_mint": "JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q",
+              "output_mint": "3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj",
+              "amount_in": "300000000",
+              "amount_out": "298985584"
+            }
+          },
+          {
+            "name": "SwapEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "sender": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "token_account0": "Ew59zJfN3HNxv1Q1Vu52SJG1U6AZbLABLdQrYpRcTkrG",
+              "token_account1": "FCf7ova9Q9MW8eR6KZPU4sbFa8YjrhxiHhJqem4jd6WY",
+              "amount0": "300000000",
+              "transfer_fee0": "0",
+              "amount1": "298985584",
+              "transfer_fee1": "0",
+              "zero_for_one": "true",
+              "sqrt_price_x64": "18430444670388881835",
+              "liquidity": "338374998097",
+              "tick": "-18"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "5ZBw22Sjc1U2tQdUX6SqYAe3BqcfUpFGn4idW3G5eRa6Y2JH4L8WvYvJnhBVW1KZCh2KusgyPCFBvjx6j3dbpoJy",
+        "slot": 527620895,
+        "time": 1795963442,
+        "instruction": "SwapViaClmm",
+        "ok": false,
+        "error": "TooLittleOutputReceived. Error Number: 6022. Error Message: Too little output received.",
+        "events": [
+          {
+            "name": "SwapEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "sender": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "token_account0": "Ew59zJfN3HNxv1Q1Vu52SJG1U6AZbLABLdQrYpRcTkrG",
+              "token_account1": "FCf7ova9Q9MW8eR6KZPU4sbFa8YjrhxiHhJqem4jd6WY",
+              "amount0": "100000000",
+              "transfer_fee0": "0",
+              "amount1": "99544482",
+              "transfer_fee1": "0",
+              "zero_for_one": "true",
+              "sqrt_price_x64": "18425017934965861272",
+              "liquidity": "338374998097",
+              "tick": "-24"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "XzyfFCyZ9afLvcpBsMWeN15PBGhMND4ccKvGaUApcZWEtzxyDSURQyMDXpXQrGroPAXLMzBB2sQ9rnk2uosW5ei",
+        "slot": 527620929,
+        "time": 1795963450,
+        "instruction": "OpenClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionOpened",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "nft_mint": "Ao8YgGzfjPUrRjYPYU8DKxpJTqTxRMsxpqpG6jdzM3xK",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity": "8840674959",
+              "amount0": "269087025",
+              "amount1": "279155378"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "338374998097",
+              "pool_sqrt_price_x64": "18430444670388881835",
+              "pool_tick": "-18",
+              "calc_amount0": "269087025",
+              "calc_amount1": "279155378",
+              "trade_fee_owed0": "0",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-18",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity_before": "338374998097",
+              "liquidity_after": "347215673056"
+            }
+          },
+          {
+            "name": "CreatePersonalPositionEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "minter": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "nft_owner": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "tick_lower_index": "-660",
+              "tick_upper_index": "600",
+              "liquidity": "8840674959",
+              "deposit_amount0": "269087025",
+              "deposit_amount1": "279155378",
+              "deposit_amount0_transfer_fee": "0",
+              "deposit_amount1_transfer_fee": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "4P3wvcBz7a9Gx3RJTtx6panNxyxZaYw3CcK6D3JtvbsyfqukFTWPb8vYaJEW6arSWo1sZWChKB8FbaVH7FZMMweu",
+        "slot": 527621005,
+        "time": 1795963469,
+        "instruction": "CollectFees",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "FeesCollected",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "nft_mint": "Ao8YgGzfjPUrRjYPYU8DKxpJTqTxRMsxpqpG6jdzM3xK",
+              "amount0": "802041",
+              "amount1": "802041"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-5",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity_before": "347215673056",
+              "liquidity_after": "347215673056"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "347215673056",
+              "pool_sqrt_price_x64": "18442724293107400063",
+              "pool_tick": "-5",
+              "calc_amount0": "0",
+              "calc_amount1": "0",
+              "trade_fee_owed0": "802041",
+              "trade_fee_owed1": "802041",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "DecreaseLiquidityEvent",
+            "data": {
+              "position_nft_mint": "Ao8YgGzfjPUrRjYPYU8DKxpJTqTxRMsxpqpG6jdzM3xK",
+              "liquidity": "0",
+              "decrease_amount0": "0",
+              "decrease_amount1": "0",
+              "fee_amount0": "802041",
+              "fee_amount1": "802041",
+              "reward_amounts": "0,0,0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "3oeE9FEYjn97DSwUER2G91vuuNUfztipKovQkX5fXzB9uotMzuNVE9q9qPA9GT7JGqEGJyhLFUK5Uu6TDfn5gKsp",
+        "slot": 527621016,
+        "time": 1795963471,
+        "instruction": "CloseClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionClosed",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "nft_mint": "Ao8YgGzfjPUrRjYPYU8DKxpJTqTxRMsxpqpG6jdzM3xK",
+              "tick_current": "-5",
+              "was_in_range": "true",
+              "amount0": "263195478",
+              "amount1": "285040434"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-5",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity_before": "347215673056",
+              "liquidity_after": "338374998097"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "347215673056",
+              "pool_sqrt_price_x64": "18442724293107400063",
+              "pool_tick": "-5",
+              "calc_amount0": "263195478",
+              "calc_amount1": "285040434",
+              "trade_fee_owed0": "0",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "DecreaseLiquidityEvent",
+            "data": {
+              "position_nft_mint": "Ao8YgGzfjPUrRjYPYU8DKxpJTqTxRMsxpqpG6jdzM3xK",
+              "liquidity": "8840674959",
+              "decrease_amount0": "263195478",
+              "decrease_amount1": "285040434",
+              "fee_amount0": "0",
+              "fee_amount1": "0",
+              "reward_amounts": "0,0,0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "34vdwJc4NLufKnR4pyYV1NvJJLFB3GyarUsPQRkyXVXMmr4RhNCrJci7NvPz7xhqrKJSV6hkkmGj6N8vckq9rh9m",
+        "slot": 527621029,
+        "time": 1795963475,
+        "instruction": "OpenClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionOpened",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "nft_mint": "8P9bPoRyGYsiA3szb2NL9jeiWqzbJykHVZggBPwfVYSd",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity": "9240726844",
+              "amount0": "275105412",
+              "amount1": "297938881"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "338374998097",
+              "pool_sqrt_price_x64": "18442724293107400063",
+              "pool_tick": "-5",
+              "calc_amount0": "275105412",
+              "calc_amount1": "297938881",
+              "trade_fee_owed0": "0",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-5",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity_before": "338374998097",
+              "liquidity_after": "347615724941"
+            }
+          },
+          {
+            "name": "CreatePersonalPositionEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "minter": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "nft_owner": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "tick_lower_index": "-660",
+              "tick_upper_index": "600",
+              "liquidity": "9240726844",
+              "deposit_amount0": "275105412",
+              "deposit_amount1": "297938881",
+              "deposit_amount0_transfer_fee": "0",
+              "deposit_amount1_transfer_fee": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "66eHCUoFvEGrJdwcKwyhkxAdH6R6PHCSk1wsvkmEAwB5Uz3799GYjKCdJErAw7cAJhcpUkrCC8NZt9FPaDnvJzeJ",
+        "slot": 527621712,
+        "time": 1795963639,
+        "instruction": "CloseClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionClosed",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "nft_mint": "8P9bPoRyGYsiA3szb2NL9jeiWqzbJykHVZggBPwfVYSd",
+              "tick_current": "-926",
+              "was_in_range": "false",
+              "amount0": "583755335",
+              "amount1": "0"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-926",
+              "tick_lower": "-660",
+              "tick_upper": "600",
+              "liquidity_before": "207722439783",
+              "liquidity_after": "207722439783"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "207722439783",
+              "pool_sqrt_price_x64": "17612943803493287158",
+              "pool_tick": "-926",
+              "calc_amount0": "583106911",
+              "calc_amount1": "0",
+              "trade_fee_owed0": "648424",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "DecreaseLiquidityEvent",
+            "data": {
+              "position_nft_mint": "8P9bPoRyGYsiA3szb2NL9jeiWqzbJykHVZggBPwfVYSd",
+              "liquidity": "9240726844",
+              "decrease_amount0": "583106911",
+              "decrease_amount1": "0",
+              "fee_amount0": "648424",
+              "fee_amount1": "0",
+              "reward_amounts": "0,0,0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "8c3u9pAsywFf71PGMBDE9wfgphawgV6nWQFmVrzA9LvQseq6CwYiDaHS3h7fmPibGst6AtpK2dbJmKcQiE8QVrM",
+        "slot": 527621719,
+        "time": 1795963640,
+        "instruction": "SwapViaClmm",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "Swapped",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "input_mint": "JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q",
+              "output_mint": "3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj",
+              "amount_in": "447538150",
+              "amount_out": "406141316"
+            }
+          },
+          {
+            "name": "SwapEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "sender": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "token_account0": "Ew59zJfN3HNxv1Q1Vu52SJG1U6AZbLABLdQrYpRcTkrG",
+              "token_account1": "FCf7ova9Q9MW8eR6KZPU4sbFa8YjrhxiHhJqem4jd6WY",
+              "amount0": "447538150",
+              "transfer_fee0": "0",
+              "amount1": "406141316",
+              "transfer_fee1": "0",
+              "zero_for_one": "true",
+              "sqrt_price_x64": "17576876516159254398",
+              "liquidity": "207722439783",
+              "tick": "-967"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "4ePW7hbSwdAWWhubMEbgfzZgJAotEf5jKiExnMGpHWWgDHLdtd91hXh7bKEA5kPpWJBeNNRwUKyj4NGigoYNx65g",
+        "slot": 527621726,
+        "time": 1795963642,
+        "instruction": "OpenClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionOpened",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "nft_mint": "672RwZM7vYbSLRymkA2MmhcFBoNgqQcE1DubNPnDuq5e",
+              "tick_lower": "-1620",
+              "tick_upper": "-360",
+              "liquidity": "13101053925",
+              "amount0": "410420040",
+              "amount1": "401507465"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "207722439783",
+              "pool_sqrt_price_x64": "17576876516159254398",
+              "pool_tick": "-967",
+              "calc_amount0": "410420040",
+              "calc_amount1": "401507465",
+              "trade_fee_owed0": "0",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-967",
+              "tick_lower": "-1620",
+              "tick_upper": "-360",
+              "liquidity_before": "207722439783",
+              "liquidity_after": "220823493708"
+            }
+          },
+          {
+            "name": "CreatePersonalPositionEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "minter": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "nft_owner": "E7JbdCjmxmDN8r6btPxmz6JppUZft2FtEmsPJzpwhRf9",
+              "tick_lower_index": "-1620",
+              "tick_upper_index": "-360",
+              "liquidity": "13101053925",
+              "deposit_amount0": "410420040",
+              "deposit_amount1": "401507465",
+              "deposit_amount0_transfer_fee": "0",
+              "deposit_amount1_transfer_fee": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "2jqg6vtMxgwHhHX7rWNJ6bMnD3babmCddNfzxzeCbHurjwGMfFmUB4FcAHhZ4QaFSyA9s62vNn9joVzTJxPhEmwT",
+        "slot": 527621731,
+        "time": 1795963643,
+        "instruction": "CloseClmmPosition",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "ClmmPositionClosed",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "nft_mint": "672RwZM7vYbSLRymkA2MmhcFBoNgqQcE1DubNPnDuq5e",
+              "tick_current": "-967",
+              "was_in_range": "true",
+              "amount0": "410420039",
+              "amount1": "401507464"
+            }
+          },
+          {
+            "name": "LiquidityChangeEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "tick": "-967",
+              "tick_lower": "-1620",
+              "tick_upper": "-360",
+              "liquidity_before": "220823493708",
+              "liquidity_after": "207722439783"
+            }
+          },
+          {
+            "name": "LiquidityCalculateEvent",
+            "data": {
+              "pool_liquidity": "220823493708",
+              "pool_sqrt_price_x64": "17576876516159254398",
+              "pool_tick": "-967",
+              "calc_amount0": "410420039",
+              "calc_amount1": "401507464",
+              "trade_fee_owed0": "0",
+              "trade_fee_owed1": "0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          },
+          {
+            "name": "DecreaseLiquidityEvent",
+            "data": {
+              "position_nft_mint": "672RwZM7vYbSLRymkA2MmhcFBoNgqQcE1DubNPnDuq5e",
+              "liquidity": "13101053925",
+              "decrease_amount0": "410420039",
+              "decrease_amount1": "401507464",
+              "fee_amount0": "0",
+              "fee_amount1": "0",
+              "reward_amounts": "0,0,0",
+              "transfer_fee0": "0",
+              "transfer_fee1": "0"
+            }
+          }
+        ]
+      },
+      {
+        "sig": "38Jpcjra4FkxJnhYM9wPcEZgtJi2KkaUvUNXyYmtyZReSxx94omUw2MXJyMubiQYE7BEbpjf4w6Jz1HPwsLKyDA8",
+        "slot": 527621740,
+        "time": 1795963646,
+        "instruction": "SwapViaClmm",
+        "ok": true,
+        "error": null,
+        "events": [
+          {
+            "name": "Swapped",
+            "data": {
+              "vault": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "pool": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "input_mint": "3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj",
+              "output_mint": "JqGwtL9adY1V53TEBM2rXd1PPSDhkZoxk6QtLNPqq9Q",
+              "amount_in": "413875115",
+              "amount_out": "453767454"
+            }
+          },
+          {
+            "name": "SwapEvent",
+            "data": {
+              "pool_state": "4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y",
+              "sender": "3RCZ5oroAvxYaELeC5uiocyjtGZXFALvKbQ8SAcEuise",
+              "token_account0": "Ew59zJfN3HNxv1Q1Vu52SJG1U6AZbLABLdQrYpRcTkrG",
+              "token_account1": "FCf7ova9Q9MW8eR6KZPU4sbFa8YjrhxiHhJqem4jd6WY",
+              "amount0": "453767454",
+              "transfer_fee0": "0",
+              "amount1": "413875115",
+              "transfer_fee1": "0",
+              "zero_for_one": "false",
+              "sqrt_price_x64": "17613538716488239885",
+              "liquidity": "207722439783",
+              "tick": "-925"
+            }
+          }
+        ]
+      }
+    ]
   }
 }

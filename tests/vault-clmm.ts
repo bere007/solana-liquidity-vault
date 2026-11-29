@@ -374,5 +374,33 @@ describe("vault + raydium clmm", () => {
       await openVaultPosition(c, tickLower, tickUpper, Math.floor(Math.min(bal.amount0, bal.amount1) * 0.5), bal.amount1, true);
       assert.ok((await record()).tickLower === tickLower);
     });
+
+    it("пока позиция открыта, депозит и вывод пользователей заблокированы", async () => {
+      const userAccounts = {
+        owner: alice.publicKey,
+        vault,
+        userPosition: positionPda(alice.publicKey),
+        underlyingMint: underlying,
+        shareMint,
+        vaultTokenAccount: ata(underlying, vault),
+        userTokenAccount: ata(underlying, alice.publicKey),
+        userShareAccount: ata(shareMint, alice.publicKey),
+        tokenProgram: TOKEN_PROGRAM_ID,
+      };
+      await expectError(
+        program.methods.deposit(new BN(1 * ONE), new BN(0)).accountsPartial(userAccounts).signers([alice]).rpc(),
+        "PositionActive"
+      );
+      await expectError(
+        program.methods.withdraw(new BN(1 * ONE), new BN(0)).accountsPartial(userAccounts).signers([alice]).rpc(),
+        "PositionActive"
+      );
+
+      // Администратор закрывает позицию -> вывод снова доступен
+      await closeVaultPosition(c, false);
+      const shares = await balance(ata(shareMint, alice.publicKey));
+      await program.methods.withdraw(new BN(shares), new BN(0)).accountsPartial(userAccounts).signers([alice]).rpc();
+      assert.equal(await balance(ata(shareMint, alice.publicKey)), 0);
+    });
   });
 });

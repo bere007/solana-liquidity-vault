@@ -17,7 +17,8 @@ export const TICK_ARRAY_SIZE = 60;
 export const Q64 = 1n << 64n;
 
 export const clmmProgram = (provider: anchor.Provider) =>
-  new Program(raydiumIdl as Idl, provider) as Program<any>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  new Program(raydiumIdl as Idl, provider) as Program<any> & { account: any };
 
 const i32be = (n: number) => {
   const b = Buffer.alloc(4);

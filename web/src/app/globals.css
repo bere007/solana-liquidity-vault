@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Палитра: нейтральные поверхности + один акцент (фиолетовый) + статусы. */
+:root {
+  --background: #f7f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f1f0f7;
+  --border: #e3e1ee;
+  --foreground: #16141f;
+  --muted: #5d5a6e;
+  --accent: #5b3fd6;
+  --accent-hover: #4a2fc2;
+  --accent-foreground: #ffffff;
+  --accent-soft: #ece8fd;
+  --success: #12795a;
+  --success-soft: #e2f5ee;
+  --danger: #b42335;
+  --danger-soft: #fbe8ea;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3dc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e0d14;
+    --surface: #17151f;
+    --surface-muted: #1f1c2a;
+    --border: #2d2a3b;
+    --foreground: #f1f0f6;
+    --muted: #a7a3ba;
+    --accent: #9c86ff;
+    --accent-hover: #b3a2ff;
+    --accent-foreground: #120d2b;
+    --accent-soft: #2a2350;
+    --success: #4fd1a5;
+    --success-soft: #11352a;
+    --danger: #ff8a98;
+    --danger-soft: #3b1720;
+    --warning: #f5c35a;
+    --warning-soft: #3a2c0c;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Кнопка кошелька (wallet-adapter) — под палитру сайта */
+.wallet-adapter-button-trigger {
+  background: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  padding: 0 14px !important;
+}
+.wallet-adapter-button-trigger:hover {
+  background: var(--accent-hover) !important;
+}
