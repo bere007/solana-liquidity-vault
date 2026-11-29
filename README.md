@@ -13,6 +13,7 @@ share-токены и забирает свою долю. Деньгами ра�
 
 - Веб-интерфейс: [`web/`](web/) — подключение Phantom/Solflare, депозит и вывод, страница администратора.
 - Адреса и транзакции в devnet — раздел [Devnet](#devnet).
+- Демо и защита: [docs/demo-day.md](docs/demo-day.md), [docs/defense.md](docs/defense.md).
 
 ## Прогресс по неделям
 
@@ -25,6 +26,7 @@ share-токены и забирает свою долю. Деньгами ра�
 | 12 | Swap токенов vault через CLMM-пул Raydium с min_amount_out | ✅ |
 | 13 | Позиция vault в CLMM: открыть в диапазоне, собрать комиссии, закрыть, переставить | ✅ |
 | 14 | Capstone: веб-интерфейс, страница администратора, программа и сценарий в devnet | ✅ |
+| 15 | Demo Day: сценарий выступления, подготовка демо, ответы на вопросы | ✅ |
 
 ## Схема аккаунтов
 
@@ -196,6 +198,8 @@ scripts/
 deployments/devnet.json   # адреса и подписи транзакций в devnet
 web/                      # веб-интерфейс (Next.js + Wallet Adapter)
 docs/amm-clmm.md          # конспект: AMM, концентрированная ликвидность, устройство Raydium CLMM
+docs/demo-day.md          # сценарий выступления на Demo Day
+docs/defense.md           # ответы на «Проверьте себя» к защите
 tests/
 ├── liquidity-vault.ts    # тесты vault
 ├── raydium-clmm.ts       # тесты пула Raydium CLMM на localnet
