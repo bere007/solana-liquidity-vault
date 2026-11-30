@@ -43,3 +43,6 @@ next-env.d.ts
 # служебные файлы, которые next dev создаёт сам
 AGENTS.md
 CLAUDE.md
+
+.vercel
+.env*

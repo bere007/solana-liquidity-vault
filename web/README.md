@@ -2,6 +2,8 @@
 
 Next.js (App Router) + TypeScript + Tailwind, кошелёк через Solana Wallet Adapter. Работает с devnet.
 
+Деплой: **https://liquidity-vault.vercel.app** (Vercel).
+
 ```bash
 npm install
 npm run sync    # IDL, типы и адреса devnet из корня проекта -> src/generated

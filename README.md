@@ -11,7 +11,7 @@ share-токены и забирает свою долю. Деньгами ра�
 
 Работает только в **devnet** (и localnet для тестов), без реальных денег.
 
-- Веб-интерфейс: [`web/`](web/) — подключение Phantom/Solflare, депозит и вывод, страница администратора.
+- **Веб-интерфейс: https://liquidity-vault.vercel.app** (код в [`web/`](web/)) — подключение Phantom/Solflare, депозит и вывод, страница администратора `/admin`.
 - Адреса и транзакции в devnet — раздел [Devnet](#devnet).
 - Демо и защита: [docs/demo-day.md](docs/demo-day.md), [docs/defense.md](docs/defense.md).
 
@@ -65,6 +65,7 @@ flowchart LR
 | Токен TKB (второй токен пула) | [`3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj`](https://explorer.solana.com/address/3sxvCJn32WoFBHycb8m9rhsi46UMe7KRB9qWAHBYfjyj?cluster=devnet) |
 | CLMM-пул Raydium TKA/TKB | [`4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y`](https://explorer.solana.com/address/4JNiGaJ48DVKJV7Qd9FvKUXXcWSrLW3UfhJKFnarUJ2y?cluster=devnet) (комиссия 0,25%, tick spacing 60) |
 | Позиция LP недели 11 (NFT) | [`J8JPiBzKUKVbLitVQQKf6xHkrsnoUdRrDDh5fRwCbvgY`](https://explorer.solana.com/address/J8JPiBzKUKVbLitVQQKf6xHkrsnoUdRrDDh5fRwCbvgY?cluster=devnet) — тики −600…600 |
+| Администратор vault (Phantom) | [`5s9dN3kLyokPD1rHfRzw3K8t2fHBsQorEYULyWUg9ZRD`](https://explorer.solana.com/address/5s9dN3kLyokPD1rHfRzw3K8t2fHBsQorEYULyWUg9ZRD?cluster=devnet) — права переданы скриптом `devnet-set-authority.ts` |
 
 ### Транзакции по неделям
 
