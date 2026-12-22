@@ -346,9 +346,11 @@ yarn ts-node --transpile-only scripts/devnet-set-authority.ts <АДРЕС_PHANTO
 
 ## Команда
 
-| Участник | Что сделал |
-|---|---|
-| bere007 | программа vault (недели 8–13), интеграция с Raydium CLMM, тесты, devnet-скрипты, веб-интерфейс, README |
+| Участник | Что сделал | Где в репозитории |
+|---|---|---|
+| Берекет | Программа vault: аккаунты и PDA, share-токен, депозит и вывод через CPI, формула долей | `programs/liquidity-vault/` |
+| Санжар | Интеграция с Raydium CLMM: тестовые токены и пул в devnet, обмен, позиция, комиссии, ребаланс | `client/`, `idls/`, `scripts/`, `programs/liquidity-vault/src/instructions/{swap,clmm_position}.rs` |
+| Парасат | Сайт: интерфейс пользователя и администратора, подключение кошелька, деплой на Vercel | `web/` |
 
 ## Запуск
 
