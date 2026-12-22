@@ -20,6 +20,10 @@ async function main() {
   const out = await quoteSwap(p, owner, UNDERLYING_MINT, 10 * UNIT);
   console.log(`quoteSwap: 10 TKA -> ${out / UNIT} TKB`);
 
+  if (!s.user!.card) {
+    console.log("у адреса нет карточки пользователя — симуляции депозита и вывода пропущены");
+    return;
+  }
   const dep = await depositBuilder(p, owner, 5 * UNIT, 0).simulate();
   const shares = dep.events.find((e) => e.name === "deposited")?.data as { shares: { toString(): string } } | undefined;
   console.log(`simulate deposit 5 TKA -> ${Number(shares?.shares.toString()) / UNIT} долей`);

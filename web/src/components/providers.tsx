@@ -2,6 +2,7 @@
 
 import { ConnectionProvider, useAnchorWallet, useConnection, WalletProvider } from "@solana/wallet-adapter-react";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import { UnsafeBurnerWalletAdapter } from "@solana/wallet-adapter-unsafe-burner";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { RPC_URL } from "@/lib/config";
 import { loadState, makePrograms, type Programs, type VaultState } from "@/lib/vault";
@@ -93,12 +94,16 @@ function VaultProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
+// Тестовый кошелёк-«пустышка» только для локальной проверки (npm run dev:burner), в продакшене его нет
+const BURNER = process.env.NEXT_PUBLIC_ENABLE_BURNER === "1";
+
 export function Providers({ children }: { children: ReactNode }) {
-  // wallets = []: Phantom, Solflare и другие кошельки Wallet Standard находятся автоматически
+  // Phantom, Solflare и другие кошельки Wallet Standard находятся автоматически
+  const wallets = useMemo(() => (BURNER ? [new UnsafeBurnerWalletAdapter()] : []), []);
   return (
     // disableRetryOnRateLimit: при 429 не зависаем в повторах — показываем ошибку и повторяем по таймеру
     <ConnectionProvider endpoint={RPC_URL} config={{ commitment: "confirmed", disableRetryOnRateLimit: true }}>
-      <WalletProvider wallets={[]} autoConnect>
+      <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
           <VaultProvider>{children}</VaultProvider>
         </WalletModalProvider>

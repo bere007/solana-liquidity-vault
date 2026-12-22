@@ -1,5 +1,7 @@
 # Liquidity Vault
 
+[![CI](https://github.com/bere007/solana-liquidity-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/bere007/solana-liquidity-vault/actions/workflows/ci.yml)
+
 DeFi-хранилище на Solana (Anchor) — учебная версия механики Kamino / Meteora / Yearn.
 
 **Что делает продукт.** Пользователь вносит токены в общий «котёл» и получает share-токены —
@@ -13,7 +15,7 @@ share-токены и забирает свою долю. Деньгами ра�
 
 - **Веб-интерфейс: https://liquidity-vault.vercel.app** (код в [`web/`](web/)) — подключение Phantom/Solflare, депозит и вывод, страница администратора `/admin`.
 - Адреса и транзакции в devnet — раздел [Devnet](#devnet).
-- Демо и защита: [docs/demo-day.md](docs/demo-day.md), [docs/defense.md](docs/defense.md).
+- Демо и защита: [docs/demo-day.md](docs/demo-day.md), [docs/defense.md](docs/defense.md), шпаргалка к экзамену — [docs/exam-prep.md](docs/exam-prep.md).
 
 ## Прогресс по неделям
 
@@ -201,6 +203,8 @@ web/                      # веб-интерфейс (Next.js + Wallet Adapter)
 docs/amm-clmm.md          # конспект: AMM, концентрированная ликвидность, устройство Raydium CLMM
 docs/demo-day.md          # сценарий выступления на Demo Day
 docs/defense.md           # ответы на «Проверьте себя» к защите
+docs/exam-prep.md         # шпаргалка к экзамену: теория Solana + карта кода
+.github/workflows/ci.yml  # CI: тесты программы (Docker, Anchor 0.31.1) и сборка интерфейса
 tests/
 ├── liquidity-vault.ts    # тесты vault
 ├── raydium-clmm.ts       # тесты пула Raydium CLMM на localnet

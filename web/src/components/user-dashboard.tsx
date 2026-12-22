@@ -81,7 +81,7 @@ export function UserDashboard() {
 
       {publicKey && (
         <>
-          <Card title="Мой кошелёк">
+          <Card title="Мой кошелёк" description={<>Адрес: <AddressLink address={publicKey.toBase58()} /></>}>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Stat label="SOL" value={user ? (user.sol / 1e9).toFixed(3) : undefined} hint="Для оплаты комиссий сети" />
               <Stat label="TKA на кошельке" value={user ? fmt(user.underlying) : undefined} hint={<AddressLink address={UNDERLYING_MINT.toBase58()} label="токен TKA" />} />
