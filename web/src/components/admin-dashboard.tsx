@@ -4,7 +4,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { ArrowLeftRight, Calculator, Coins, LogOut, PlusCircle, RefreshCw, Wallet } from "lucide-react";
 import { useState } from "react";
-import { rangeAroundTick, tickToPrice } from "@/lib/clmm";
+import { rangeAroundTick, tickToPrice, token1PerToken0 } from "@/lib/clmm";
 import { PAIR_MINT, POOL, UNDERLYING_MINT } from "@/lib/config";
 import { closeClmmPosition, collectFees, loadState, openClmmPosition, quoteSwap, swap } from "@/lib/vault";
 import { useVault } from "./providers";
@@ -35,6 +35,10 @@ export function AdminDashboard() {
   const pct = Number(rangePct.replace(",", "."));
   const range = state && pct > 0 ? rangeAroundTick(state.pool.tick, pct) : null;
   const positionAmount = parseAmount(positionInput);
+  // Сколько TKB потребуется на введённые TKA по текущей цене и сколько TKA максимум покрывает TKB на vault
+  const ratio = state && range ? token1PerToken0(state.pool.price, range.tickLower, range.tickUpper) : 0;
+  const needB = positionAmount ? Math.ceil(positionAmount * ratio) : 0;
+  const maxA = state ? Math.floor(Math.min(state.vaultUnderlying, ratio > 0 ? (state.vaultPair / ratio) * 0.99 : state.vaultUnderlying)) : 0;
 
   const vaultA = state?.vaultUnderlying ?? 0;
   const vaultB = state?.vaultPair ?? 0;
@@ -42,7 +46,7 @@ export function AdminDashboard() {
   // Почему действия недоступны — показываем рядом с кнопками
   const blocked = !publicKey ? "Подключите кошелёк администратора" : !state?.isAuthority ? "Кошелёк не администратор vault — режим просмотра" : busy ? "Дождитесь подтверждения транзакции" : null;
   const swapHint = blocked ?? (!swapAmount ? "Введите сумму и нажмите «Рассчитать»" : !quote ? "Нажмите «Рассчитать», чтобы узнать ожидаемую сумму" : null);
-  const openHint = blocked ?? (!positionAmount ? "Введите сумму TKA" : positionAmount > vaultA ? "Сумма больше баланса TKA на vault" : !range ? "Укажите ширину диапазона" : null);
+  const openHint = blocked ?? (!positionAmount ? "Введите сумму TKA" : positionAmount > vaultA ? "Сумма больше баланса TKA на vault" : !range ? "Укажите ширину диапазона" : needB > vaultB ? `Не хватает TKB: нужно ≈ ${fmt(needB)}, на vault ${fmt(vaultB)}. Уменьшите сумму («Максимум») или обменяйте ещё TKA на TKB` : null);
 
   async function onQuote() {
     if (!publicKey || !swapAmount) return;
@@ -189,11 +193,14 @@ export function AdminDashboard() {
                 hint={range ? `Цена ${tickToPrice(range.tickLower).toFixed(4)} – ${tickToPrice(range.tickUpper).toFixed(4)} (тики ${range.tickLower} … ${range.tickUpper})` : "Укажите процент"} />
               <Field id="position-amount" label="Внести TKA" inputMode="decimal" autoComplete="off" placeholder="0" suffix="TKA"
                 value={positionInput} onChange={(e) => setPositionInput(e.target.value)}
-                hint={`TKB возьмётся по текущей цене, не больше ${fmt(vaultB)} TKB на vault`} />
+                hint={positionAmount ? `Потребуется ≈ ${fmt(needB)} TKB (на vault ${fmt(vaultB)})` : `TKB берётся по текущей цене; максимум сейчас ≈ ${fmt(maxA)} TKA`} />
             </div>
             {vaultB === 0 && <Notice>Для позиции в диапазоне нужны оба токена — сначала обменяйте часть TKA на TKB.</Notice>}
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-              <Button type="submit" disabled={!canAct || !range || !positionAmount || positionAmount > vaultA}>
+              <Button type="button" variant="secondary" disabled={!maxA} onClick={() => setPositionInput(String(maxA / 1e6))}>
+                Максимум
+              </Button>
+              <Button type="submit" disabled={!canAct || !range || !positionAmount || positionAmount > vaultA || needB > vaultB}>
                 <PlusCircle className="size-4" aria-hidden /> Открыть позицию
               </Button>
               {openHint && <p className="text-sm text-muted">{openHint}</p>}

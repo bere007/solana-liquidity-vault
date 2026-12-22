@@ -34,6 +34,9 @@ export function useVault() {
 /** Понятный текст ошибки: код и сообщение программы, иначе первая строка. */
 function errorMessage(e: unknown): string {
   const err = e as { error?: { errorCode?: { code: string }; errorMessage?: string }; message?: string; logs?: string[] };
+  const logs = (err?.logs ?? []).join("\n");
+  if (/PriceSlippageCheck/.test(logs)) return "Raydium: не хватает второго токена для этого диапазона (PriceSlippageCheck) — уменьшите сумму или сначала обменяйте токены";
+  if (/TooLittleOutputReceived/.test(logs)) return "Raydium: пул отдаёт меньше минимума (TooLittleOutputReceived) — пересчитайте обмен или увеличьте проскальзывание";
   if (err?.error?.errorCode) return `${err.error.errorCode.code}: ${err.error.errorMessage ?? ""}`;
   const msg = err?.message ?? String(e);
   if (/User rejected/i.test(msg)) return "Транзакция отклонена в кошельке";

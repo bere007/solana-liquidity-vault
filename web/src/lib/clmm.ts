@@ -82,3 +82,17 @@ export async function swapRemainingAccounts(
     ...existing.map((pubkey) => ({ pubkey, isSigner: false, isWritable: true })),
   ];
 }
+
+/**
+ * Сколько token1 нужно на каждую единицу token0 для позиции [tickLower, tickUpper) при цене price
+ * (формулы CLMM: L = a0 / (1/√P − 1/√Pb), a1 = L·(√P − √Pa)). 0 — цена ниже диапазона (нужен только token0),
+ * Infinity — цена выше диапазона (token0 не нужен вовсе).
+ */
+export function token1PerToken0(price: number, tickLower: number, tickUpper: number) {
+  const sp = Math.sqrt(price);
+  const spa = Math.sqrt(tickToPrice(tickLower));
+  const spb = Math.sqrt(tickToPrice(tickUpper));
+  if (sp <= spa) return 0;
+  if (sp >= spb) return Infinity;
+  return (sp - spa) / (1 / sp - 1 / spb);
+}

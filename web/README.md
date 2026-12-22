@@ -10,6 +10,7 @@ npm run sync    # IDL, типы и адреса devnet из корня прое�
 npm run dev     # http://localhost:3000
 npm run smoke -- <АДРЕС>   # проверка клиента против devnet: состояние, расчёт swap, симуляции депозита и вывода
 npm run build
+npx tsx scripts/sim-open.ts <АДРЕС_АДМИНА> <TKA> [±%]   # симуляция открытия позиции: хватит ли TKB
 npm run dev:burner   # локально с тестовым Burner Wallet (без Phantom), порт по умолчанию 3000
 ```
 
