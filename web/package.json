@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "sync": "node scripts/sync.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "smoke": "tsx scripts/smoke.ts",
     "dev:burner": "node scripts/dev-burner.mjs"
   },
